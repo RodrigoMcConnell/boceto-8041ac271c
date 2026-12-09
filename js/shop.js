@@ -41,8 +41,16 @@ const SH=(()=>{
  const addBtn=p=>locked()?`<button class="add lk" data-lock aria-label="Registrate para pedir ${p.n}">${ic('lock',20)}</button>`:`<button class="add" data-a="${p.id}" aria-label="Agregar ${p.n}">${ic('plus',22)}</button>`;
  const card=p=>`<article class="cd"><a class="im" href="${prodUrl(p)}" aria-label="Ver ${p.n}"><img class="${p.img?'':'sf'}" src="img/${p.img||'sin-foto.svg'}" alt="" loading="lazy"></a>${p.nvar>1?`<span class="tg">${p.nvar} variantes</span>`:''}<div class="b"><span class="mk2">${p.marca||DM[p.div].n}</span><h3><a href="${prodUrl(p)}">${p.n}</a></h3><small>${p.u||'&nbsp;'}</small><div class="pr"><div>${priceHTML(p)}${pvpHTML(p)}</div>${addBtn(p)}</div></div></article>`;
  function add(id,btn){if(locked()){registro();return}MP.add(id);if(btn){btn.classList.add('ok');btn.innerHTML=ic('check',20);setTimeout(()=>{btn.classList.remove('ok');btn.innerHTML=ic('plus',22)},800)}MP.open()}
+
+ function bienvenida(){try{if(sessionStorage.getItem('mp_welcome'))return;sessionStorage.setItem('mp_welcome','1')}catch(x){}
+  setTimeout(()=>{if(document.querySelector('.mdl.on'))return;const w=document.createElement('div');w.className='mdl on wl';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-label','Elegí cómo comprar');
+   w.innerHTML=`<div class="bx"><div class="hh"><h2>Bienvenido a Melyplan</h2><p>¿Cómo querés comprar? Podés cambiarlo cuando quieras desde el menú de arriba.</p></div><button class="x" data-x aria-label="Cerrar">${ic('x',20)}</button><div class="opc"><button data-w="comercio"><span class="ico">${ic('store',30)}</span><b>Soy comercio</b><small>Lista de precios para revender. Se habilita con un registro.</small></button><button data-w="consumidor"><span class="ico">${ic('user',30)}</span><b>Compro para mí</b><small>Precios al público, carrito y envío.</small></button></div></div>`;
+   document.body.appendChild(w);const cl=()=>{w.remove()};
+   w.addEventListener('click',e=>{if(e.target===w||e.target.closest('[data-x]'))return cl();const b=e.target.closest('[data-w]');if(!b)return;const m=b.dataset.w;cl();
+    if(m==='comercio'&&!hab()){try{sessionStorage.setItem('mp_ask','1')}catch(x){}MP.setMode('comercio');registro()}else MP.setMode(m)});
+   const bt=w.querySelector('[data-w]');bt&&bt.focus()},2000)}
  function wire(){document.addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(a){e.preventDefault();add(a.dataset.a,a)}if(e.target.closest('[data-lock]')){e.preventDefault();registro()}
   const m=e.target.closest('[data-mode]');if(m&&m.dataset.mode==='comercio'&&!hab()&&!sessionStorage.getItem('mp_ask')){try{sessionStorage.setItem('mp_ask','1')}catch(x){}setTimeout(()=>registro(),250)}})}
  const money2=(v)=>MP.money({mon:'UYU'},v);
- return{ic,chrome,registro,card,priceHTML,pvpHTML,addBtn,add,wire,hab,locked,DM,prodUrl,L,S,DEP,close}
+ return{ic,chrome,registro,card,priceHTML,pvpHTML,addBtn,add,wire,bienvenida,hab,locked,DM,prodUrl,L,S,DEP,close}
 })();

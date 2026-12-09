@@ -71,7 +71,7 @@ document.addEventListener('click',e=>{const t=e.target;let b;
 document.addEventListener('change',e=>{const i=e.target;if(i.name==='div'){st.div=i.value;st.cats.clear();st.brands.clear();st.lim=24}else if(i.name==='cat'){i.checked?st.cats.add(i.value):st.cats.delete(i.value);st.lim=24}else if(i.name==='brand'){i.checked?st.brands.add(i.value):st.brands.delete(i.value);st.lim=24}else if(i.id==='so'){st.sort=i.value}else return;
  const y=$('#fil').scrollTop;filtros();$('#fil').scrollTop=y;grid()});
 document.addEventListener('input',e=>{if(e.target.id==='q'){st.q=e.target.value;st.lim=24;grid();filtros()}});
-SH.wire();MP.on(()=>{const q=document.activeElement&&document.activeElement.id==='q';SH.chrome('tienda');if(!q){filtros();grid()}});
+SH.wire();SH.bienvenida();MP.on(()=>{const q=document.activeElement&&document.activeElement.id==='q';SH.chrome('tienda');if(!q){filtros();grid()}});
 all();
 const h=location.hash;if(h&&document.querySelector(h))setTimeout(()=>document.querySelector(h).scrollIntoView(),100);
 </script></body></html>
