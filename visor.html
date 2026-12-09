@@ -1,0 +1,24 @@
+<!doctype html><html lang="es-UY"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Melyplan · 4 bocetos</title>
+<style>
+*{box-sizing:border-box;margin:0}body{background:#07131c;color:#eaf0f4;font:14px/1.4 system-ui,sans-serif;height:100dvh;display:flex;flex-direction:column}
+header{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid #1d3344}header img{height:34px}
+.g{display:flex;gap:4px;background:#0f2433;padding:4px;border-radius:10px;overflow-x:auto;max-width:100%}button,a.o{border:0;background:none;color:inherit;font:inherit;padding:8px 13px;border-radius:7px;cursor:pointer;white-space:nowrap;text-decoration:none}
+button[aria-pressed=true]{background:#e9692a;color:#0b1e2c;font-weight:700}#d{margin-left:auto}p{padding:8px 16px;color:#9db0bd;border-bottom:1px solid #1d3344}
+main{flex:1;min-height:0;overflow:hidden;display:flex;justify-content:center;padding:14px;position:relative}.fr{flex:none;position:relative;overflow:hidden}iframe{border:0;background:#fff;border-radius:8px;transform-origin:0 0;display:block;position:absolute;left:0;top:0}
+@media(max-width:700px){#d{display:none}main{padding:0}iframe{border-radius:0}}
+</style></head><body>
+<header><img src="img/logo-blanco.svg" alt="Melyplan"><div class="g" id="v" aria-label="Versión"></div><div class="g" id="d" aria-label="Pantalla"><button data-w="1440">Computadora</button><button data-w="820">Tablet</button><button data-w="390">Celular</button></div><div class="g" id="pg" hidden aria-label="Página de la tienda"></div><a class="o" id="o" target="_blank">Abrir sola ↗</a></header>
+<p id="t"></p><main><div class="fr"><iframe id="f" title="Boceto"></iframe></div></main>
+<script>
+const V=[['Portal de pedidos','B2B primero. Entra el comerciante, ve su lista de las cuatro líneas (BioSoyl, pesca, Rumbo, limpieza) y carga cantidades. Precios ocultos hasta ingresar.'],['Tienda doble','Carrusel de líneas, filtros, marcas, ficha de producto, carrito y checkout. Un interruptor Comercio / Consumidor: el comercio ve candados hasta que se registra y es habilitado; el consumidor compra directo. Es la base del e-commerce propio.'],['Institucional','Sitio de empresa distribuidora: las cuatro líneas, marcas, YPE, logística y contacto.'],['BioSoyl','Micrositio de la marca nueva con el look del catálogo y una calculadora de margen para el comerciante.']];
+const PG=[['Tienda','v2.html'],['Producto','v2-producto.html?id=lata750'],['Carrito','v2-carrito.html'],['Checkout','v2-checkout.html'],['Gracias','v2-gracias.html']];
+const $=s=>document.querySelector(s),f=$('#f');let n=+location.hash.slice(1)||1,w=1440,pi=0;
+$('#v').innerHTML=V.map((v,i)=>`<button data-n="${i+1}">${i+1}. ${v[0]}</button>`).join('');
+function fit(){const m=$('main'),small=innerWidth<=700,pad=small?0:28,W=m.clientWidth-pad,H=m.clientHeight-pad,vw=small?W:w,s=Math.min(1,W/vw),h=w===1440||small?H/s:Math.min(H/s,w===820?1180:844);
+f.style.width=vw+'px';f.style.height=h+'px';f.style.transform=`scale(${s})`;f.parentNode.style.cssText=`width:${vw*s}px;height:${h*s}px`}
+function go(){n=Math.min(4,Math.max(1,n));$('#pg').hidden=n!==2;if(n!==2)pi=0;const pu=PG[pi][1],q=pu.includes('?')?'&':'?';f.src=n===2?`${pu}${q}v=2`:`v${n}.html?v=2`;$('#o').href=f.src;$('#t').textContent=V[n-1][1]+' Precios y fotos de los catálogos BioSoyl, Rumbo y pesca (zafra 2026/2027) y del sitio actual; el pedido es simulado. Boceto de propuesta, no es el sitio oficial.';history.replaceState(0,0,'#'+n);paint()}
+$('#pg').innerHTML=PG.map((p,i)=>`<button data-pg="${i}">${p[0]}</button>`).join('');$('#pg').onclick=e=>{const b=e.target.closest('[data-pg]');if(b){pi=+b.dataset.pg;go()}};
+function paint(){document.querySelectorAll('[data-pg]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.pg===pi));document.querySelectorAll('[data-n]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===n));document.querySelectorAll('[data-w]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.w===w));fit()}
+$('#v').onclick=e=>{const b=e.target.closest('[data-n]');if(b){n=+b.dataset.n;go()}};$('#d').onclick=e=>{const b=e.target.closest('[data-w]');if(b){w=+b.dataset.w;paint()}};
+addEventListener('resize',fit);addEventListener('hashchange',()=>{n=+location.hash.slice(1)||1;go()});go();
+</script></body></html>
