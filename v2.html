@@ -1,0 +1,77 @@
+<!doctype html><html lang="es-UY"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Melyplan · Tienda</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/core.css"><link rel="stylesheet" href="css/shop.css"></head><body>
+<div id="hdr"></div>
+<section class="hero" id="hero" aria-roledescription="carrusel" aria-label="Líneas de Melyplan"><div class="w" id="slides"></div><div class="hn"><div class="w" id="hn"></div></div></section>
+<section class="shop" id="tienda"><div class="w"><div class="sh"><div><span class="ey" id="sey"></span><h2>Productos</h2></div></div>
+<div class="lay"><aside class="fil" id="fil" aria-label="Filtros"></aside><div id="res"></div></div></div></section>
+<section class="mqs" id="marcas"><div class="w"><h2>Marcas que distribuimos</h2></div><div class="mq"><div class="tk" id="tk"></div></div></section>
+<section class="bs"><div class="w"><h2>Conocé cada marca</h2><p>Marcas representadas y de importación propia. Elegí una para ver sus productos o pedir su lista.</p><div class="bg" id="bg"></div></div></section>
+<section class="how" id="como"><div class="w"><div class="k"><span class="ey">Si tenés un comercio</span><h2>Pedí con tu habilitación</h2><p>Registrate, un asesor activa tu cuenta y ves la lista de precios de todas las líneas. Armás el pedido y Melyplan lo confirma y lo entrega.</p><button class="btn" data-lock>Solicitar habilitación</button></div><div class="k"><span class="ey">Si comprás para vos</span><h2>Comprá con envío</h2><p>Cambiá a «Compro para mí», mirá los precios al público, armá tu carrito y pagá. También podés retirar en Montevideo.</p><button class="btn o" data-mode="consumidor" onclick="document.getElementById('tienda').scrollIntoView()">Ver precios al público</button></div></div></section>
+<div id="ftr"></div><div class="ov" id="ov"></div>
+<script src="js/extra.js"></script><script src="js/data.js"></script><script src="js/core.js"></script><script src="js/shop.js"></script><script>
+const $=s=>document.querySelector(s),ic=SH.ic;const slug=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-');
+const st={div:'todo',cats:new Set(),brands:new Set(),q:'',sort:'rel',lim:24};
+const cnt=id=>P.filter(p=>p.div===id).length;
+const pick=(cat,n=1)=>P.filter(p=>p.cat===cat&&p.img).slice(0,n).map(p=>'img/'+p.img);
+/* ---------- carrusel ---------- */
+const SL=[
+{div:'biosoyl',bg:'#0b1e2c',ac:'#e9692a',ey:'BioSoyl · Hecho en Uruguay',h:'Fuego ecológico que prende mojado',p:'Latas, bidones, fogones, estufa y asador. Una alternativa a la leña para camping, calefacción y cocina.',chips:['100% ecológico','Biodegradable','Prende mojado'],imgs:['img/p-hero.jpg','img/p-lata750.jpg','img/p-estufa.jpg'],t:'BioSoyl'},
+{div:'pesca',bg:'#0c3a4d',ac:'#f08a45',ey:'Pesca y camping · Zafra 2026/2027',h:'Todo para la zafra de pesca',p:'Reels, cañas, tanzas, anzuelos, herramientas, linternas y lentes. '+cnt('pesca')+' productos de las marcas Ottoni, Sumax, Araty, Trilon y más.',chips:['Reels y cañas','Tanzas y anzuelos','Camping'],imgs:[...pick('Reels'),...pick('Cañas'),...pick('Cajas y conservadoras')],t:'Pesca y camping'},
+{div:'rumbo',bg:'#1f3d33',ac:'#e6a96b',ey:'Rumbo · Importa y distribuye Melyplan',h:'Mates, termos y paraguas',p:'Termos de acero, materas, yerberas, bombillas, jarros, botellas y paraguas, en una sola línea con colores a elección.',chips:['Acero inoxidable','Materas','Paraguas'],imgs:['img/rumbo/QY5001.jpg','img/rumbo/B2.jpg','img/rumbo/ART110.jpg'],t:'Rumbo'},
+{div:'limpieza',bg:'#0b4a8f',ac:'#7cc4ff',ey:'YPE · Assolan · Perfex · Tixan',h:'La limpieza más vendida de Brasil',p:'Limpieza del hogar, cuidado de la ropa e higiene personal. Distribuimos toda la gama YPE en cada departamento.',chips:['Hogar','Ropa','Higiene personal'],imgs:['img/tixan-producto-1-1.png','img/perfex-producto-1.png','img/assolan-producto-1-1.png'],t:'Limpieza y hogar',lim:1}];
+let cur=0,prog=0,paused=false;const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+$('#slides').innerHTML=SL.map((s,i)=>`<div class="sl${i?'':' on'}" role="group" aria-roledescription="diapositiva" aria-label="${i+1} de 4" style="--ac:${s.ac}"><div><span class="ey">${s.ey}</span><h1>${s.h}</h1><p>${s.p}</p><div class="bt"><button class="btn" data-go="${s.div}">${s.lim?'Ver marcas':'Ver productos'}${ic('arrow',18)}</button><button class="btn o" data-more="${i}">Conocer más</button></div><div class="chs">${s.chips.map(c=>`<span class="chip" style="background:rgba(255,255,255,.14)">${c}</span>`).join('')}</div></div><div class="col${s.lim?' lim':''}" aria-hidden="true">${s.imgs.map(u=>`<figure><img src="${u}" alt=""></figure>`).join('')}</div></div>`).join('');
+$('#hn').innerHTML=SL.map((s,i)=>`<button data-sl="${i}" aria-selected="${!i}" aria-label="${s.t}"><b>0${i+1}</b><span>${s.t}</span></button>`).join('')+`<div class="ar"><button data-prev aria-label="Anterior">${ic('left',22)}</button><button data-next aria-label="Siguiente">${ic('right',22)}</button></div>`;
+function show(i){cur=(i+4)%4;prog=0;document.querySelectorAll('.sl').forEach((e,k)=>e.classList.toggle('on',k===cur));document.querySelectorAll('[data-sl]').forEach((b,k)=>b.setAttribute('aria-selected',k===cur));$('#hero').style.setProperty('--bg',SL[cur].bg);$('#hero').style.background=SL[cur].bg}
+$('#hero').style.background=SL[0].bg;
+setInterval(()=>{if(rm||paused||document.hidden)return;prog+=100/60;if(prog>=100)show(cur+1);document.querySelectorAll('[data-sl]').forEach((b,k)=>b.style.setProperty('--p',k===cur?prog+'%':'0%'))},100);
+$('#hero').addEventListener('mouseenter',()=>paused=true);$('#hero').addEventListener('mouseleave',()=>paused=false);$('#hero').addEventListener('focusin',()=>paused=true);$('#hero').addEventListener('focusout',()=>paused=false);
+let tx=0;$('#hero').addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});$('#hero').addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)show(cur+(d<0?1:-1))});
+/* ---------- marcas ---------- */
+const BR=[{n:'BioSoyl',key:'BioSoyl'},{n:'Rumbo',key:'Rumbo'},{n:'YPE',img:'marca_ype.png',d:'La marca de limpieza más vendida de Brasil.',t:'Limpieza y hogar'},{n:'Assolan',img:'marca_assolan.png',d:'Línea de la familia YPE para la limpieza del hogar.',t:'Limpieza y hogar'},{n:'Perfex',img:'marca_perfex.png',d:'Línea de la familia YPE: esponjas y limpieza multiuso.',t:'Limpieza y hogar'},{n:'Tixan YPE',img:'marca_tixan.png',d:'Lavado y cuidado de la ropa.',t:'Limpieza y hogar'},{n:'KR',img:'marca_kr.png',d:'Productos de limpieza.',t:'Limpieza y hogar'},{n:'Línea Bella',img:'marca_linea_bella.png',t:'Marca representada'},{n:'Mazzaferro',img:'marca_mazzaferro.png',t:'Marca representada'},{n:'Astória',img:'marca_astoria.png',t:'Marca representada'},{n:'Chef Gourmet',img:'marca_chef_gourmet-1.png',t:'Marca representada'}].concat(['Ottoni','Sumax','Araty','Trilon','Dourado','Fujiyama','Eagle Claw','Exori'].map(n=>({n,key:n})));
+BR.forEach(b=>{b.id='b-'+slug(b.n);if(b.key){const L=P.filter(p=>p.marca===b.key);b.cnt=L.length;b.div=L[0].div;const c={};L.forEach(p=>c[p.cat]=(c[p.cat]||0)+1);b.cats=Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]);b.t=SH.DM[b.div].n;b.d=b.d||(b.cnt+(b.cnt===1?' producto':' productos')+': '+b.cats.join(', ').toLowerCase()+'.')}});
+const logo=(b,big)=>b.img?`<img src="img/${b.img}" alt="${b.n}">`:`<span class="wm"${big?' style="font-size:34px"':''}>${b.n}</span>`;
+const mqi=BR.map(b=>`<a href="#${b.id}" aria-label="${b.n}">${logo(b)}</a>`).join('');$('#tk').innerHTML=mqi+mqi.replace(/ href=/g,' tabindex="-1" aria-hidden="true" href=');
+$('#bg').innerHTML=BR.map(b=>`<article class="bc" id="${b.id}"><div class="lo">${logo(b,1)}</div><div class="tx"><span class="tag">${b.t}</span><h3>${b.n}</h3><p>${b.d||'Marca que Melyplan representa en Uruguay.'}</p>${b.cnt?`<button class="go" data-brand="${b.key}">Ver ${b.cnt} ${b.cnt===1?'producto':'productos'}${ic('arrow',17)}</button>`:`<button class="go" data-lock>Consultar lista${ic('arrow',17)}</button>`}</div></article>`).join('');
+/* ---------- filtros y grilla ---------- */
+const val=p=>p.precio*(p.mon==='USD'?TC:1);
+function list(){const t=st.q.trim().toLowerCase();let L=P.filter(p=>(st.div==='todo'||p.div===st.div)&&(!st.cats.size||st.cats.has(p.cat))&&(!st.brands.size||st.brands.has(p.marca))&&(!t||(p.n+' '+(p.u||'')+' '+(p.cod||'')+' '+p.marca).toLowerCase().includes(t)));
+ if(st.sort==='pa')L=[...L].sort((a,b)=>val(a)-val(b));if(st.sort==='pd')L=[...L].sort((a,b)=>val(b)-val(a));if(st.sort==='az')L=[...L].sort((a,b)=>a.n.localeCompare(b.n,'es'));return L}
+const opt=(type,name,val,label,n,on)=>`<label class="opt${type==='radio'?' r':''}"><input type="${type}" name="${name}" value="${val}" ${on?'checked':''}><i>${type==='radio'?'':ic('check',14)}</i><span>${label}</span>${n!=null?`<em>${n}</em>`:''}</label>`;
+function filtros(){const scope=P.filter(p=>st.div==='todo'||p.div===st.div);
+ const bc={};scope.forEach(p=>{if(p.marca)bc[p.marca]=(bc[p.marca]||0)+1});const cc={};scope.forEach(p=>cc[p.cat]=(cc[p.cat]||0)+1);
+ const cats=st.div==='todo'?[]:(CATORD[st.div]||[]);const nf=st.cats.size+st.brands.size+(st.div!=='todo'?1:0);
+ $('#fil').innerHTML=`<div class="fh"><b>Filtros${nf?' ('+nf+')':''}</b><button data-clear>Limpiar</button><button class="xs" data-fx aria-label="Cerrar filtros">${ic('x',20)}</button></div>
+ <details class="fg" open><summary>Línea ${ic('down',18)}</summary><div class="op">${opt('radio','div','todo','Todas',P.length,st.div==='todo')}${DIVS.map(d=>opt('radio','div',d.id,d.n,d.sinPrecio?'marcas':cnt(d.id),st.div===d.id)).join('')}</div></details>
+ ${cats.length?`<details class="fg" open><summary>Categoría ${ic('down',18)}</summary><div class="op">${cats.map(c=>opt('checkbox','cat',c,c,cc[c]||0,st.cats.has(c))).join('')}</div></details>`:''}
+ ${Object.keys(bc).length?`<details class="fg" ${st.div==='todo'?'':'open'}><summary>Marca ${ic('down',18)}</summary><div class="op">${Object.keys(bc).sort().map(b=>opt('checkbox','brand',b,b,bc[b],st.brands.has(b))).join('')}</div></details>`:''}
+ <div class="fa"><button class="btn" data-fx>Ver <span id="nres"></span> productos</button></div>`}
+function chips(){const a=[];if(st.div!=='todo')a.push(['div',st.div,SH.DM[st.div].n]);st.cats.forEach(c=>a.push(['cat',c,c]));st.brands.forEach(b=>a.push(['brand',b,b]));if(st.q.trim())a.push(['q','','“'+st.q.trim()+'”']);
+ return a.length?`<div class="ac">${a.map(x=>`<button data-rm="${x[0]}" data-v="${x[1]}">${x[2]}${ic('x',15)}</button>`).join('')}</div>`:''}
+function grid(){const lim=st.div==='limpieza',L=lim?[]:list();$('#nres')&&($('#nres').textContent=L.length);
+ const q=document.activeElement&&document.activeElement.id==='q';
+ if(!$('#tb')){$('#res').innerHTML=`<div class="tb" id="tb"><button class="fb" data-fo>${ic('filter',19)}Filtros</button><label class="q">${ic('search',19)}<input id="q" type="search" placeholder="Buscar producto, marca o código" aria-label="Buscar"></label><select id="so" aria-label="Ordenar"><option value="rel">Destacados</option><option value="pa">Precio: menor a mayor</option><option value="pd">Precio: mayor a menor</option><option value="az">Nombre A–Z</option></select><span class="cnt2" id="c2"></span></div><div id="ch"></div><div id="gr"></div><div id="mm"></div><p class="mk" style="margin-top:22px" id="nota"></p>`}
+ $('#ch').innerHTML=chips();$('#c2').textContent=lim?'':L.length+' productos';
+ if(lim){$('#gr').className='';$('#gr').innerHTML='<div class="lim">'+LIMP.map(l=>`<figure><img src="img/${l.img}" alt="${l.n}"><b>${l.n}</b><span>${l.t}</span></figure>`).join('')+'</div><p style="margin-top:22px;max-width:60ch">Limpieza del hogar, lavado y cuidado de la ropa e higiene personal: YPE y toda su gama. La lista de precios se entrega a pedido.</p><div style="margin-top:14px"><a class="btn nv" href="#marcas">Ver las marcas</a></div>';$('#mm').innerHTML='';$('#nota').textContent='';return}
+ $('#gr').className='gr';$('#gr').innerHTML=L.length?L.slice(0,st.lim).map(SH.card).join(''):'<p style="grid-column:1/-1;padding:30px 0">No encontramos productos con esos filtros.</p>';
+ $('#mm').innerHTML=L.length>st.lim?`<button class="btn o mas" style="color:var(--navy)" data-mas>Ver más (${L.length-st.lim})</button>`:'';
+ const D=DIVS.find(d=>d.id===st.div);$('#nota').textContent=MP.mode==='comercio'?(SH.hab()?(D?D.note+' ':'Lista comerciante: BioSoyl en pesos; pesca y Rumbo en dólares. ')+'PVP sugerido: ejemplo con 45 % sobre el precio de lista (dólar a $ 41).':'Los precios de lista son para comercios habilitados. Pedí tu habilitación para verlos.'):'Precios de venta al público de ejemplo, no oficiales.'}
+function all(){SH.chrome('tienda');$('#sey').textContent=MP.mode==='comercio'?'Catálogo para comercios':'Tienda online';filtros();grid()}
+/* ---------- eventos ---------- */
+const go=()=>$('#tienda').scrollIntoView({behavior:'smooth'});
+const sheet=o=>{$('#fil').classList.toggle('on',o);$('#ov').classList.toggle('on',o);document.body.style.overflow=o?'hidden':''};
+document.addEventListener('click',e=>{const t=e.target;let b;
+ if(b=t.closest('[data-go]')){st.div=b.dataset.go;st.cats.clear();st.brands.clear();st.lim=24;if(st.div==='limpieza'){filtros();grid();$('#marcas').scrollIntoView({behavior:'smooth'});return}filtros();grid();go()}
+ if(b=t.closest('[data-more]')){const s=SL[+b.dataset.more];const m={biosoyl:'b-biosoyl',pesca:'b-ottoni',rumbo:'b-rumbo',limpieza:'b-ype'}[s.div];document.getElementById(m).scrollIntoView({behavior:'smooth',block:'center'})}
+ if(b=t.closest('[data-sl]'))show(+b.dataset.sl);if(t.closest('[data-next]'))show(cur+1);if(t.closest('[data-prev]'))show(cur-1);
+ if(b=t.closest('[data-brand]')){const bb=BR.find(x=>x.key===b.dataset.brand);st.div=bb.div;st.cats.clear();st.brands=new Set([bb.key]);st.lim=24;filtros();grid();go()}
+ if(t.closest('[data-clear]')){st.div='todo';st.cats.clear();st.brands.clear();st.q='';st.lim=24;filtros();grid()}
+ if(b=t.closest('[data-rm]')){const k=b.dataset.rm,v=b.dataset.v;if(k==='div')st.div='todo',st.cats.clear();if(k==='cat')st.cats.delete(v);if(k==='brand')st.brands.delete(v);if(k==='q')st.q='';filtros();grid()}
+ if(t.closest('[data-mas]')){st.lim+=24;grid()}
+ if(t.closest('[data-fo]'))sheet(true);if(t.closest('[data-fx]')||t.id==='ov')sheet(false)});
+document.addEventListener('change',e=>{const i=e.target;if(i.name==='div'){st.div=i.value;st.cats.clear();st.brands.clear();st.lim=24}else if(i.name==='cat'){i.checked?st.cats.add(i.value):st.cats.delete(i.value);st.lim=24}else if(i.name==='brand'){i.checked?st.brands.add(i.value):st.brands.delete(i.value);st.lim=24}else if(i.id==='so'){st.sort=i.value}else return;
+ const y=$('#fil').scrollTop;filtros();$('#fil').scrollTop=y;grid()});
+document.addEventListener('input',e=>{if(e.target.id==='q'){st.q=e.target.value;st.lim=24;grid();filtros()}});
+SH.wire();MP.on(()=>{const q=document.activeElement&&document.activeElement.id==='q';SH.chrome('tienda');if(!q){filtros();grid()}});
+all();
+const h=location.hash;if(h&&document.querySelector(h))setTimeout(()=>document.querySelector(h).scrollIntoView(),100);
+</script></body></html>
